@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: mgis
-  version: "3.1"
+  version: "3.2"
 
 package:
   name: ${{ name|lower }}
@@ -10,12 +10,12 @@ package:
 
 source:
   - url: https://github.com/thelfer/MFrontGenericInterfaceSupport/archive/refs/tags/MFrontGenericInterfaceSupport-${{ version }}.tar.gz
-    sha256: 61afae1a367dbb150b24ca85f042efb15a77184a54a746f11c08d9b7cb9e94f3
+    sha256: eb526f191cf25437a8398183a50c8264761489aa8d0fa3cedc82b63663031fb2
     patches:
       - patches/site_packages_override_on_windows.patch
 
 build:
-  number: 2
+  number: 0
   prefix_detection:
     ignore_binary_files: true
 
