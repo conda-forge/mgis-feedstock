@@ -11,8 +11,6 @@ package:
 source:
   - url: https://github.com/thelfer/MFrontGenericInterfaceSupport/archive/refs/tags/MFrontGenericInterfaceSupport-${{ version }}.tar.gz
     sha256: eb526f191cf25437a8398183a50c8264761489aa8d0fa3cedc82b63663031fb2
-    patches:
-      - patches/site_packages_override_on_windows.patch
 
 build:
   number: 0
@@ -31,7 +29,7 @@ requirements:
         - python
         - cross-python_${{ target_platform }}
         - numpy
-        - mfront
+        - mfront 5.2.*
         - pybind11
         - pybind11-abi
     - if: win
@@ -50,7 +48,9 @@ requirements:
     # Keeps pybind11 on the ABI mfront was built with; without it the newest pybind11 wins and
     # the solver falls back to an older mfront.
     - pybind11-abi
-    - mfront
+    # Upstream pairs each mgis minor version with one tfel/mfront minor version; mgis 3.2 includes
+    # headers (TFEL/Math/Array/ScatteredView.hxx, StridedView.hxx) that first appear in tfel 5.2.
+    - mfront 5.2.*
   run:
     - python
   run_exports:
@@ -60,6 +60,10 @@ tests:
   - python:
       imports:
         - mgis
+        - mgis.behaviour
+        - mgis.function
+        - mgis.material_property
+        - mgis.model
   - requirements:
       run:
         - pip

@@ -16,6 +16,7 @@ cmake ${SRC_DIR} \
     -Denable-portable-build=ON \
     -Denable-julia-bindings=OFF \
     -Denable-website=OFF \
+    -Denable-hdf5-automatic-support=OFF \
     -Denable-parallel-stl-algorithms=OFF \
     -DPython_ROOT_DIR:PATH="${PREFIX}" \
     -DPython_FIND_STRATEGY=LOCATION \
