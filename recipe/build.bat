@@ -33,6 +33,7 @@ cmake -B "%BUILD_DIR%" -G "Ninja" ^
     -Denable-portable-build=ON ^
     -Denable-julia-bindings=OFF ^
     -Denable-website=OFF ^
+    -Denable-hdf5-automatic-support=OFF ^
     -DPython_ADDITIONAL_VERSIONS="%python_version%" ^
     -DPYTHON_EXECUTABLE:FILEPATH="%PREFIX%/python.exe" ^
     -DPYTHON_LIBRARY:FILEPATH=%PREFIX%\libs\python%PY_VER_CLEAN%.lib ^
